@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, ExternalLink, ChevronDown, ChevronUp, Cpu, BrainCircuit, Globe, Code, X, Info, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Github, ExternalLink, ChevronDown, ChevronUp, Cpu, BrainCircuit, Globe, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { resumeData } from '../data/resumeData';
 
 export default function Projects() {
@@ -11,14 +11,13 @@ export default function Projects() {
 
   // Lock scroll when details modal is open
   useEffect(() => {
-    if (selectedProject) {
-      document.body.style.overflow = 'hidden';
-      setActiveImageIndex(0);
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    if (!selectedProject) return;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => e.key === 'Escape' && setSelectedProject(null);
+    window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = 'unset';
+      window.removeEventListener('keydown', onKey);
     };
   }, [selectedProject]);
 
@@ -164,7 +163,7 @@ export default function Projects() {
 
                     {/* View Details Button */}
                     <button
-                      onClick={() => setSelectedProject(proj)}
+                      onClick={() => { setActiveImageIndex(0); setSelectedProject(proj); }}
                       className="w-full mt-4 py-2 px-4 rounded-lg bg-cyan/5 hover:bg-cyan/15 border border-cyan/15 hover:border-cyan/35 text-cyan text-xs font-mono transition-all text-center flex items-center justify-center space-x-2 shadow-sm"
                     >
                       <span>View Details & Visuals</span>

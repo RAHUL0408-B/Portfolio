@@ -1,4 +1,3 @@
-import React from 'react';
 import { useInView } from 'react-intersection-observer';
 import CountUp from 'react-countup';
 import { ShieldCheck, Award, Briefcase, Code } from 'lucide-react';

@@ -1,28 +1,32 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { MessageSquare, X, Send, Bot, RefreshCw, Sparkles, Terminal } from 'lucide-react';
-import Anthropic from '@anthropic-ai/sdk';
-import { resumeData } from '../data/resumeData';
+import { useState, useEffect, useRef } from 'react';
+import { MessageSquare, X, Send, Bot, RefreshCw, Sparkles } from 'lucide-react';
+
+const GREETING = {
+  role: 'assistant',
+  content: "Hi, I'm Rahul's AI assistant! Ask me anything about his projects, skills, education, or hackathon wins.",
+};
+
+function renderBold(text) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith('**') && part.endsWith('**')
+      ? <strong key={i} className="text-text-primary font-semibold">{part.slice(2, -2)}</strong>
+      : part
+  );
+}
 
 export default function ChatBot() {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState([
-    {
-      role: 'assistant',
-      content: "Hi, I'm Rahul's AI assistant! Ask me anything about his projects, skills, education, or hackathon wins.",
-    },
-  ]);
+  const [messages, setMessages] = useState([GREETING]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [isApiKeySet, setIsApiKeySet] = useState(false);
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
-    // Check if the API key is present in environment
-    const apiKey = import.meta.env.VITE_ANTHROPIC_API_KEY;
-    if (apiKey && apiKey !== 'your_anthropic_api_key_here') {
-      setIsApiKeySet(true);
-    }
-  }, []);
+    if (!isOpen) return;
+    const onKey = (e) => e.key === 'Escape' && setIsOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen]);
 
   useEffect(() => {
     // Scroll to bottom of message logs
@@ -72,82 +76,18 @@ export default function ChatBot() {
     return "I'm Rahul's AI assistant. Rahul is a Full-Stack Developer (React, Node, Firebase) and Computer Engineering student with CGPA 8.6/10. He won Techathon 3.0 with EcoBounty and has built production freelance apps like FinTaxVers.com. Feel free to ask me about his project details, skills, or experience!";
   };
 
-  const handleSend = async (textToSend) => {
+  const handleSend = (textToSend) => {
     const query = textToSend || input;
     if (!query.trim()) return;
 
-    const userMessage = { role: 'user', content: query };
-    setMessages((prev) => [...prev, userMessage]);
+    setMessages((prev) => [...prev, { role: 'user', content: query }]);
     setInput('');
     setIsLoading(true);
 
-    if (!isApiKeySet) {
-      // API Key is not configured yet: Execute Smart Mock Response
-      setTimeout(() => {
-        const mockResponse = getMockAnswer(query);
-        setMessages((prev) => [...prev, { role: 'assistant', content: mockResponse }]);
-        setIsLoading(false);
-      }, 1000);
-      return;
-    }
-
-    try {
-      // Retrieve key and initialize SDK with client-side access header enabled
-      const apiKey = import.meta.env.VITE_ANTHROPIC_API_KEY;
-      const anthropic = new Anthropic({
-        apiKey: apiKey,
-        dangerouslyAllowBrowser: true, // required for client-side sandbox usage
-      });
-
-      // Injecting contextual resume data into system prompt
-      const systemPrompt = `
-        You are a smart, professional, and friendly AI chatbot assistant representing Rahul Bramhankar. 
-        Your goal is to answer developer/recruiter questions about Rahul accurately and impress them.
-        Keep answers clear, highly informative, and use bullet points or markdown where applicable.
-        
-        Here is Rahul's complete profile data:
-        - Name: Rahul Bramhankar (Full-Stack Developer, +91 70571 67045, rahulbramhankar04@gmail.com, LinkedIn: linkedin.com/in/rahulbramhankar, GitHub: github.com/RAHUL0408-B)
-        - Bio: Computer Engineering student (2023-2027, JSPM's BSIOTR Pune, CGPA: 8.6/10) with freelance full-stack client deliverables and hackathon awards.
-        - Core Tech: Java, JavaScript, React.js, Node.js, Firebase, MySQL, MongoDB, PostgreSQL, Supabase, Git, Postman, Vite, Hibernate, REST APIs.
-        - Currently Exploring: Docker, Spring Boot, Solidity, Selenium.
-        - Strongest Project: EcoBounty (React, Node, Firebase, AI Verification APIs) — AI Environmental reporting. Won Best Solution Award at Techathon 3.0 (2026) out of hundreds of teams.
-        - Freelance 1: FinTaxVers.com (React, Vite, Firebase, EmailJS) — reduced onboarding by 30%.
-        - Freelance 2: Unmatrix — Interior design cost estimator platform.
-        - Internship: Software Developer Intern at NextGenTech (Feb 2026 - Present), Pune.
-        - Other Projects: Agriguard (Python, ML, IoT sensors), Temple Donation Management (MySQL, HTML, CSS, JS).
-        - Awards: Winner of Techathon 3.0 (2026), Pandora Hackathon Appreciation Certificate (2026).
-        
-        Guidelines:
-        1. Be enthusiastic, polite, and represent Rahul in the third person ("Rahul did X...", "He knows Y...").
-        2. If asked about Spring Boot, explain he is "Currently Exploring" it but has strong core Java/OOP foundations.
-        3. Provide contact info (rahulbramhankar04@gmail.com / +91 70571 67045) for recruiters wanting to reach out.
-      `;
-
-      const response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-6',
-        max_tokens: 1000,
-        system: systemPrompt,
-        messages: [
-          ...messages
-            .filter((m) => m.role === 'user' || m.role === 'assistant')
-            .map((m) => ({ role: m.role, content: m.content })),
-          { role: 'user', content: query },
-        ],
-      });
-
-      const textResponse = response.content[0]?.text || "Sorry, I couldn't process that response.";
-      setMessages((prev) => [...prev, { role: 'assistant', content: textResponse }]);
-    } catch (error) {
-      console.error('Anthropic API Error:', error);
-      // Fall back to Mock answer on error
-      const mockResponse = getMockAnswer(query);
-      setMessages((prev) => [
-        ...prev,
-        { role: 'assistant', content: `${mockResponse}\n\n*(Claude API failed or returned CORS. Showing offline resume mock answer)*` },
-      ]);
-    } finally {
+    setTimeout(() => {
+      setMessages((prev) => [...prev, { role: 'assistant', content: getMockAnswer(query) }]);
       setIsLoading(false);
-    }
+    }, 700);
   };
 
   return (
@@ -163,7 +103,7 @@ export default function ChatBot() {
 
       {/* Chat window panel */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 w-[350px] sm:w-[400px] h-[500px] z-50 glass rounded-2xl shadow-card border border-border overflow-hidden flex flex-col justify-between animate-slide-up">
+        <div className="fixed bottom-24 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-[400px] h-[min(500px,calc(100dvh-8rem))] z-50 glass rounded-2xl shadow-card border border-border overflow-hidden flex flex-col justify-between animate-slide-up">
           
           {/* Header */}
           <div className="px-4 py-3 bg-surface border-b border-border/80 flex items-center justify-between">
@@ -177,21 +117,15 @@ export default function ChatBot() {
                   <Sparkles className="w-3 h-3 text-cyan animate-pulse" />
                 </h3>
                 <p className="text-[10px] font-mono text-cyan-dim">
-                  {isApiKeySet ? 'Connected to Claude Sonnet' : 'Offline / Smart Mock mode'}
+                  Answers from Rahul's resume
                 </p>
               </div>
             </div>
             
             <button
-              onClick={() => {
-                setMessages([
-                  {
-                    role: 'assistant',
-                    content: "Hi, I'm Rahul's AI assistant! Ask me anything about his projects, skills, education, or hackathon wins.",
-                  },
-                ]);
-              }}
+              onClick={() => setMessages([GREETING])}
               title="Reset Chat"
+              aria-label="Reset chat"
               className="text-text-secondary hover:text-cyan p-1.5 rounded-lg hover:bg-surface/50 transition-colors"
             >
               <RefreshCw className="w-3.5 h-3.5" />
@@ -211,7 +145,7 @@ export default function ChatBot() {
                       : 'bg-surface border border-border text-text-secondary self-start rounded-tl-none whitespace-pre-line'
                   }`}
                 >
-                  {m.content}
+                  {isUser ? m.content : renderBold(m.content)}
                 </div>
               );
             })}
@@ -261,6 +195,7 @@ export default function ChatBot() {
               />
               <button
                 type="submit"
+                aria-label="Send message"
                 disabled={isLoading || !input.trim()}
                 className="p-2.5 rounded-xl bg-cyan hover:shadow-cyan-glow text-bg font-bold disabled:opacity-50 transition-all flex items-center justify-center"
               >

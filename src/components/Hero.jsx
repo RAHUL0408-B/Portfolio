@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Download, ArrowRight, Cpu, Code2, Globe } from 'lucide-react';
 import { resumeData } from '../data/resumeData';
@@ -36,7 +36,7 @@ const CODE_TOKENS = [
   { text: ',\n',                     color: 'text-text-secondary' },
   { text: '  projects',               color: 'text-cyan' },
   { text: ': ',                      color: 'text-text-secondary' },
-  { text: '5',                       color: 'text-purple-400' },
+  { text: String(resumeData.projects.length), color: 'text-purple-400' },
   { text: ',\n',                     color: 'text-text-secondary' },
   { text: '  awards',                color: 'text-cyan' },
   { text: ': ',                      color: 'text-text-secondary' },
@@ -90,7 +90,7 @@ function AnimatedCodeBlock() {
   return (
     <div className="p-5 font-mono text-xs sm:text-sm text-left overflow-x-auto leading-relaxed bg-bg/90 min-h-[260px]">
       {lines.map((line, li) => (
-        <div key={li} className="leading-6">
+        <div key={li} className="leading-6 whitespace-pre">
           {line.map((item, ci) => (
             <span key={ci} className={item.color}>{item.char}</span>
           ))}
@@ -117,50 +117,51 @@ function AnimatedCodeBlock() {
 }
 
 // ── Hero section ─────────────────────────────────────────────────────────────
+const ROLES = ['Full-Stack Developer', 'Hackathon Winner', 'AI Builder', 'Computer Engineer'];
+
+const PARTICLES = Array.from({ length: 15 }, () => ({
+  size: Math.random() * 6 + 2,
+  left: Math.random() * 100,
+  duration: Math.random() * 15 + 10,
+  delay: Math.random() * 10,
+}));
+
 export default function Hero() {
   const [text, setText] = useState('');
   const [roleIndex, setRoleIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const roles = ['Full-Stack Developer', 'Hackathon Winner', 'AI Builder', 'Computer Engineer'];
-
   useEffect(() => {
+    const current = ROLES[roleIndex];
     let timer;
-    const current = roles[roleIndex];
-    if (isDeleting) {
-      timer = setTimeout(() => setText(current.substring(0, text.length - 1)), 50);
-    } else {
-      timer = setTimeout(() => setText(current.substring(0, text.length + 1)), 100);
-    }
     if (!isDeleting && text === current) {
       timer = setTimeout(() => setIsDeleting(true), 1500);
     } else if (isDeleting && text === '') {
-      setIsDeleting(false);
-      setRoleIndex(p => (p + 1) % roles.length);
+      timer = setTimeout(() => {
+        setIsDeleting(false);
+        setRoleIndex(p => (p + 1) % ROLES.length);
+      }, 300);
+    } else {
+      timer = setTimeout(
+        () => setText(current.substring(0, text.length + (isDeleting ? -1 : 1))),
+        isDeleting ? 50 : 100
+      );
     }
     return () => clearTimeout(timer);
   }, [text, isDeleting, roleIndex]);
-
-  const particles = Array.from({ length: 15 });
 
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center pt-24 pb-12 overflow-hidden bg-hero-glow">
 
       {/* Floating particles */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        {particles.map((_, i) => {
-          const size = Math.random() * 6 + 2;
-          const left = Math.random() * 100;
-          const duration = Math.random() * 15 + 10;
-          const delay = Math.random() * 10;
-          return (
-            <div
-              key={i}
-              className="absolute bg-cyan/20 rounded-full animate-float-up"
-              style={{ width: `${size}px`, height: `${size}px`, left: `${left}%`, bottom: '-20px', animationDuration: `${duration}s`, animationDelay: `${delay}s` }}
-            />
-          );
-        })}
+        {PARTICLES.map(({ size, left, duration, delay }, i) => (
+          <div
+            key={i}
+            className="absolute bg-cyan/20 rounded-full animate-float-up"
+            style={{ width: `${size}px`, height: `${size}px`, left: `${left}%`, bottom: '-20px', animationDuration: `${duration}s`, animationDelay: `${delay}s` }}
+          />
+        ))}
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">

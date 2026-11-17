@@ -1,6 +1,5 @@
-import React from 'react';
 import { GitHubCalendar } from 'react-github-calendar';
-import { GitBranch, GitCommit, Star, Award } from 'lucide-react';
+import { GitBranch, GitCommit, Star } from 'lucide-react';
 
 export default function GitHub() {
   const username = import.meta.env.VITE_GITHUB_USERNAME || 'RAHUL0408-B';
