@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.rahulbramhankar.xyz/sitemap.xml

@@ -41,7 +41,7 @@ export default function About() {
           <div className="lg:col-span-4 flex justify-center lg:justify-start">
             <div className="relative group max-w-[280px] sm:max-w-[300px] aspect-square rounded-2xl overflow-hidden border border-border/80 hover:border-cyan/60 transition-all duration-500 shadow-xl hover:shadow-cyan-glow/10">
               <div className="absolute inset-0 bg-gradient-to-t from-bg/40 via-transparent to-transparent z-10 opacity-80 group-hover:opacity-30 transition-opacity duration-300 pointer-events-none" />
-              <img
+              <img loading="lazy" decoding="async"
                 src="/images/rahul.jpg"
                 alt="Rahul Bramhankar professional headshot"
                 className="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-700 select-none pointer-events-none"

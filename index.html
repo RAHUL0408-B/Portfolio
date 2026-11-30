@@ -2,27 +2,146 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- SEO & Metadata -->
-    <title>Rahul Bramhankar | Full-Stack Developer & Builder</title>
-    <meta name="description" content="Portfolio of Rahul Bramhankar - Results-driven Computer Engineering student, Freelance Full-Stack Developer, and Hackathon Winner (Techathon 3.0 Best Solution)." />
-    <meta name="keywords" content="Rahul Bramhankar, Full-Stack Developer, React.js, Node.js, Firebase, Pune, Nagpur, Software Developer, EcoBounty, FinTaxVers" />
+
+    <!--
+      SITE URL: every absolute URL below (and in public/robots.txt + public/sitemap.xml)
+      uses https://www.rahulbramhankar.xyz (the apex domain 308-redirects to www on Vercel).
+      If the domain ever changes, find & replace it in those three files and in vercel.json.
+    -->
+
+    <!-- Primary SEO -->
+    <title>Rahul Bramhankar | Full-Stack Developer (React, Node.js, Spring Boot) – Pune</title>
+    <meta name="description" content="Rahul Bramhankar is a full-stack developer and Computer Engineering student in Pune, India, building production apps with React, Node.js, Spring Boot, Firebase and AI. Techathon 3.0 winner. View projects, experience and resume." />
     <meta name="author" content="Rahul Bramhankar" />
-    
-    <!-- Open Graph / Social Media -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Rahul Bramhankar | Full-Stack Developer & Builder" />
-    <meta property="og:description" content="Results-driven Computer Engineering student, Freelance Full-Stack Developer, and Hackathon Winner." />
-    <meta property="og:url" content="https://rahulbramhankar.dev" />
-    
-    <!-- Fonts preconnect -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://www.rahulbramhankar.xyz/" />
+    <meta name="theme-color" content="#080C14" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Icons & PWA manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph (LinkedIn, WhatsApp, Facebook, Discord, Slack) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Rahul Bramhankar" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://www.rahulbramhankar.xyz/" />
+    <meta property="og:title" content="Rahul Bramhankar | Full-Stack Developer" />
+    <meta property="og:description" content="Full-stack developer building production apps with React, Node.js, Spring Boot, Firebase and AI. Hackathon winner based in Pune, India." />
+    <meta property="og:image" content="https://www.rahulbramhankar.xyz/images/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://www.rahulbramhankar.xyz/images/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rahul Bramhankar – Full-Stack Developer" />
+    <meta property="profile:first_name" content="Rahul" />
+    <meta property="profile:last_name" content="Bramhankar" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rahul Bramhankar | Full-Stack Developer" />
+    <meta name="twitter:description" content="Full-stack developer building production apps with React, Node.js, Spring Boot, Firebase and AI. Hackathon winner based in Pune, India." />
+    <meta name="twitter:image" content="https://www.rahulbramhankar.xyz/images/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Rahul Bramhankar – Full-Stack Developer" />
+
+    <!-- Structured data: tells Google who this page is about (Knowledge Panel / rich results) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://www.rahulbramhankar.xyz/#person",
+            "name": "Rahul Bramhankar",
+            "url": "https://www.rahulbramhankar.xyz/",
+            "image": "https://www.rahulbramhankar.xyz/images/rahul.jpg",
+            "jobTitle": "Full-Stack Developer",
+            "description": "Full-stack developer and Computer Engineering student building production web apps with React, Node.js, Spring Boot, Firebase and AI.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Pune",
+              "addressRegion": "Maharashtra",
+              "addressCountry": "IN"
+            },
+            "knowsAbout": [
+              "Full-Stack Development", "React.js", "JavaScript", "Node.js", "Java",
+              "Spring Boot", "REST APIs", "PostgreSQL", "MongoDB", "Firebase",
+              "Supabase", "Tailwind CSS", "Machine Learning", "AWS SageMaker"
+            ],
+            "award": [
+              "Best Solution Award – Techathon 3.0 (EcoBounty)",
+              "3rd Place – DogFood 2026 (Broadsheet)"
+            ],
+            "hasCredential": [
+              { "@type": "EducationalOccupationalCredential", "name": "Spring Boot 3, Spring 6 & Hibernate (Udemy)" },
+              { "@type": "EducationalOccupationalCredential", "name": "Java & DSA Internship – Talent Battle Pvt. Ltd." }
+            ],
+            "sameAs": [
+              "https://github.com/RAHUL0408-B",
+              "https://www.linkedin.com/in/rahul-bramhankar-a424a328b"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.rahulbramhankar.xyz/#website",
+            "url": "https://www.rahulbramhankar.xyz/",
+            "name": "Rahul Bramhankar – Portfolio",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://www.rahulbramhankar.xyz/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://www.rahulbramhankar.xyz/#profilepage",
+            "url": "https://www.rahulbramhankar.xyz/",
+            "name": "Rahul Bramhankar | Full-Stack Developer",
+            "isPartOf": { "@id": "https://www.rahulbramhankar.xyz/#website" },
+            "mainEntity": { "@id": "https://www.rahulbramhankar.xyz/#person" },
+            "dateModified": "2026-11-30"
+          }
+        ]
+      }
+    </script>
+
+    <!-- Fonts: loaded here instead of a CSS @import so they don't block rendering -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" />
   </head>
   <body class="bg-[#080C14] text-[#E8F0FE]">
-    <div id="root"></div>
+    <div id="root">
+      <!--
+        Crawlable fallback. React replaces this as soon as the app mounts, but bots that
+        don't run JavaScript (LinkedIn, WhatsApp, many SEO tools) still see real content.
+        Keep it in sync with src/data/resumeData.js when you change major details.
+      -->
+      <main style="max-width:720px;margin:0 auto;padding:96px 20px;font-family:system-ui,sans-serif;line-height:1.6;color:#94A3B8">
+        <h1 style="color:#E8F0FE">Rahul Bramhankar – Full-Stack Developer</h1>
+        <p>Computer Engineering student (2023–2027) and freelance full-stack developer in Pune, India. I build production web apps with React, Node.js, Spring Boot, Firebase, PostgreSQL and AI APIs, and have won the Techathon 3.0 Best Solution Award.</p>
+        <h2 style="color:#E8F0FE">Projects</h2>
+        <ul>
+          <li><strong>BharatSahayak</strong> – AI-powered government scheme discovery over WhatsApp and voice (React, Node.js, Supabase, Mistral AI, Twilio).</li>
+          <li><strong>EcoBounty</strong> – AI-verified environmental reporting platform; Techathon 3.0 Best Solution (React, Node.js, Firebase).</li>
+          <li><strong>WhatsApp Clone Backend</strong> – real-time messaging with Spring Boot, WebSockets, Redis, Kafka and PostgreSQL.</li>
+          <li><strong>FinTaxVers.com</strong> – production financial &amp; tax consultancy platform (React, Vite, Firebase).</li>
+          <li><strong>Unmatrix</strong> – interior design estimator with dynamic PDF quotations (React, Node.js, PostgreSQL).</li>
+          <li><strong>Agriguard</strong> – plant disease detection with EfficientNetV2 and Grad-CAM explainability (Python, TensorFlow).</li>
+        </ul>
+        <h2 style="color:#E8F0FE">Experience</h2>
+        <ul>
+          <li>Freelance Full-Stack Developer – FinTaxVers.com (2026 – present)</li>
+          <li>Software Developer Intern – NextGenTech, Pune (2026)</li>
+        </ul>
+        <h2 style="color:#E8F0FE">Contact</h2>
+        <p>
+          <a href="https://github.com/RAHUL0408-B" style="color:#00D4FF">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/rahul-bramhankar-a424a328b" style="color:#00D4FF">LinkedIn</a> ·
+          <a href="/resume.pdf" style="color:#00D4FF">Resume (PDF)</a>
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

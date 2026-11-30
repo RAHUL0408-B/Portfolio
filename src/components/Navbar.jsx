@@ -75,8 +75,10 @@ export default function Navbar() {
           <div className="flex items-center space-x-2.5 cursor-pointer group" onClick={() => scrollTo('hero')}>
             <div className="relative p-0.5 rounded-full bg-gradient-to-r from-cyan to-blue-500 group-hover:scale-110 transition-transform duration-300 shadow-[0_0_12px_rgba(0,212,255,0.4)]">
               <img 
-                src="/images/cartoon-logo.png" 
-                alt="Rahul Dev Cartoon Logo" 
+                src="/images/logo-96.png"
+                alt="rahul.dev logo"
+                width="36"
+                height="36"
                 className="w-9 h-9 rounded-full object-cover bg-surface border border-cyan/30"
               />
             </div>

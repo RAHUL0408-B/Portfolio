@@ -239,7 +239,7 @@ export default function Projects() {
               {/* Left Side: Mockup Image / Slideshow */}
               <div className="md:w-1/2 w-full bg-bg border-b md:border-b-0 md:border-r border-border relative flex flex-col items-center justify-center p-4 md:p-6 min-h-[300px]">
                 <div className="relative w-full flex items-center justify-center flex-grow">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={currentImage}
                     alt={`${selectedProject.title} screenshot mockup`}
                     className="w-full h-auto max-h-[380px] object-contain rounded-lg border border-border/60 shadow-lg transition-all duration-300"

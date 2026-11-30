@@ -169,7 +169,7 @@ export default function Achievements() {
   const currentSlide = slides[currentIndex];
 
   return (
-    <section className="relative py-24 overflow-hidden">
+    <section id="achievements" aria-labelledby="certificates-heading" className="relative py-24 overflow-hidden">
       <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-cyan/10 blur-[110px]" />
       <div className="pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full bg-purple-glow/10 blur-[100px]" />
 
@@ -185,7 +185,7 @@ export default function Achievements() {
             <BadgeCheck className="h-3.5 w-3.5" />
             VERIFIED LEARNING
           </div>
-          <h2 className="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">
+          <h2 id="certificates-heading" className="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">
             Certificates <span className="font-mono text-cyan">/&gt;</span>
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-secondary sm:text-base">
@@ -223,7 +223,7 @@ export default function Achievements() {
                     className="absolute inset-0 block h-full w-full cursor-zoom-in p-3 text-left"
                     aria-label={`Open ${currentSlide.title} certificate`}
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={currentSlide.image}
                       alt={currentSlide.title}
                       className="h-full w-full rounded-xl object-contain transition duration-500 group-hover:scale-[1.02]"
@@ -389,7 +389,7 @@ export default function Achievements() {
                   aria-label={`Open ${achievement.title} achievement`}
                 >
                   <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-border/60 bg-bg/50">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={achievement.image}
                       alt={achievement.title}
                       className="h-full w-full object-contain p-1 transition duration-500 group-hover/cert:scale-[1.035]"
@@ -446,7 +446,7 @@ export default function Achievements() {
                 </button>
               </div>
               <div className="min-h-0 flex-1 overflow-auto p-4 sm:p-6">
-                <img src={preview.image} alt={preview.title} className="mx-auto max-h-[62vh] w-auto max-w-full rounded-lg object-contain" />
+                <img loading="lazy" decoding="async" src={preview.image} alt={preview.title} className="mx-auto max-h-[62vh] w-auto max-w-full rounded-lg object-contain" />
                 <div className="mx-auto mt-5 max-w-3xl text-center">
                   <p className="font-mono text-[10px] font-bold tracking-[0.16em] text-cyan">{preview.year}</p>
                   <h4 className="mt-2 text-xl font-bold text-white sm:text-2xl">{preview.title}</h4>
