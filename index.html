@@ -11,8 +11,8 @@
     -->
 
     <!-- Primary SEO -->
-    <title>Rahul Bramhankar | Full-Stack Developer (React, Node.js, Spring Boot) – Pune</title>
-    <meta name="description" content="Rahul Bramhankar is a full-stack developer and Computer Engineering student in Pune, India, building production apps with React, Node.js, Spring Boot, Firebase and AI. Techathon 3.0 winner. View projects, experience and resume." />
+    <title>Rahul Bramhankar | Full Stack Developer, Pune</title>
+    <meta name="description" content="Computer Engineering student and full-stack developer in Pune. I build production web apps with React, Node.js, Spring Boot and AI — Techathon 3.0 winner. See my projects, experience and resume." />
     <meta name="author" content="Rahul Bramhankar" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://www.rahulbramhankar.xyz/" />
@@ -20,7 +20,9 @@
     <meta name="color-scheme" content="dark light" />
 
     <!-- Icons & PWA manifest -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
@@ -57,7 +59,14 @@
             "@id": "https://www.rahulbramhankar.xyz/#person",
             "name": "Rahul Bramhankar",
             "url": "https://www.rahulbramhankar.xyz/",
-            "image": "https://www.rahulbramhankar.xyz/images/rahul.jpg",
+            "image": {
+              "@type": "ImageObject",
+              "@id": "https://www.rahulbramhankar.xyz/#photo",
+              "url": "https://www.rahulbramhankar.xyz/images/rahul.jpg",
+              "width": 1024,
+              "height": 1024,
+              "caption": "Rahul Bramhankar"
+            },
             "jobTitle": "Full-Stack Developer",
             "description": "Full-stack developer and Computer Engineering student building production web apps with React, Node.js, Spring Boot, Firebase and AI.",
             "address": {
@@ -88,7 +97,8 @@
             "@type": "WebSite",
             "@id": "https://www.rahulbramhankar.xyz/#website",
             "url": "https://www.rahulbramhankar.xyz/",
-            "name": "Rahul Bramhankar – Portfolio",
+            "name": "Rahul Bramhankar",
+            "alternateName": ["rahulbramhankar.xyz", "Rahul Bramhankar Portfolio"],
             "inLanguage": "en",
             "publisher": { "@id": "https://www.rahulbramhankar.xyz/#person" }
           },
@@ -96,10 +106,12 @@
             "@type": "ProfilePage",
             "@id": "https://www.rahulbramhankar.xyz/#profilepage",
             "url": "https://www.rahulbramhankar.xyz/",
-            "name": "Rahul Bramhankar | Full-Stack Developer",
+            "name": "Rahul Bramhankar | Full Stack Developer, Pune",
             "isPartOf": { "@id": "https://www.rahulbramhankar.xyz/#website" },
             "mainEntity": { "@id": "https://www.rahulbramhankar.xyz/#person" },
-            "dateModified": "2026-11-30"
+            "datePublished": "2026-11-16",
+            "dateModified": "2026-12-12",
+            "primaryImageOfPage": { "@id": "https://www.rahulbramhankar.xyz/#photo" }
           }
         ]
       }
@@ -118,7 +130,8 @@
         Keep it in sync with src/data/resumeData.js when you change major details.
       -->
       <main style="max-width:720px;margin:0 auto;padding:96px 20px;font-family:system-ui,sans-serif;line-height:1.6;color:#94A3B8">
-        <h1 style="color:#E8F0FE">Rahul Bramhankar – Full-Stack Developer</h1>
+        <img src="/images/rahul.webp" alt="Rahul Bramhankar, full stack developer in Pune" width="160" height="160" style="border-radius:50%" />
+        <h1 style="color:#E8F0FE">Rahul Bramhankar – Full Stack Developer, Pune</h1>
         <p>Computer Engineering student (2023–2027) and freelance full-stack developer in Pune, India. I build production web apps with React, Node.js, Spring Boot, Firebase, PostgreSQL and AI APIs, and have won the Techathon 3.0 Best Solution Award.</p>
         <h2 style="color:#E8F0FE">Projects</h2>
         <ul>
