@@ -27,12 +27,12 @@ const achievementMeta = {
     context: 'DOGFOOD 2026',
   },
   'Winner - Techathon 3.0': {
-    image: '/images/achievements/techathon_winner.jpeg',
+    image: '/images/achievements/techathon_winner.webp',
     badge: 'BEST SOLUTION',
     context: 'TECHATHON 3.0',
   },
   'Certificate of Appreciation - Pandora Hackathon': {
-    image: '/images/achievements/pandora_hackathon.jpeg',
+    image: '/images/achievements/pandora_hackathon.webp',
     badge: 'APPRECIATION',
     context: 'PANDORA HACKATHON',
   },
@@ -40,17 +40,17 @@ const achievementMeta = {
 
 const certificateMeta = {
   'Spring Boot 3, Spring 6 & Hibernate - Udemy': {
-    image: '/images/achievements/udemy_spring_boot.png',
+    image: '/images/achievements/udemy_spring_boot.webp',
     label: 'BACKEND DEVELOPMENT',
     skills: ['Spring Boot', 'Spring Security', 'Hibernate'],
   },
   'Java & DSA Internship - Talent Battle Pvt. Ltd.': {
-    image: '/images/achievements/talent_battle.png',
+    image: '/images/achievements/talent_battle.webp',
     label: 'PROFESSIONAL TRAINING',
     skills: ['Java', 'OOP', 'DSA'],
   },
   'AWS Certified Machine Learning - Specialty Prep': {
-    image: '/images/achievements/aws_cert.jpg',
+    image: '/images/achievements/aws_cert.webp',
     label: 'CLOUD & MACHINE LEARNING',
     skills: ['SageMaker', 'ML Pipelines', 'Deployment'],
   },
@@ -65,7 +65,7 @@ const certificates = resumeData.achievements
   .map((entry) => ({
     ...entry,
     ...(certificateMeta[entry.title] ?? {
-      image: '/images/achievements/udemy_spring_boot.png',
+      image: '/images/achievements/udemy_spring_boot.webp',
       label: 'PROFESSIONAL CERTIFICATE',
       skills: [],
     }),
@@ -92,7 +92,7 @@ const achievementCardMeta = {
 
 const achievementCards = achievementEntries.map((entry) => {
   const meta = achievementMeta[entry.title] ?? {
-    image: '/images/achievements/techathon_winner.jpeg',
+    image: '/images/achievements/techathon_winner.webp',
     badge: 'RECOGNITION',
     context: 'PORTFOLIO HIGHLIGHT',
   };

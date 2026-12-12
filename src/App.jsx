@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -8,8 +9,10 @@ import Achievements from './components/Achievements';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import ChatBot from './components/ChatBot';
 import SocialSidebar from './components/SocialSidebar';
+
+// Chatbot isn't needed for first paint; load it as a separate chunk.
+const ChatBot = lazy(() => import('./components/ChatBot'));
 
 export default function App() {
   return (
@@ -57,7 +60,9 @@ export default function App() {
       <Footer />
 
       {/* Floating Interactive Claude Chatbot */}
-      <ChatBot />
+      <Suspense fallback={null}>
+        <ChatBot />
+      </Suspense>
 
       {/* Floating Social Links */}
       <SocialSidebar />

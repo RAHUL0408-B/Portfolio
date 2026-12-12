@@ -1,16 +1,7 @@
-import { Radar } from 'react-chartjs-2';
-import {
-  Chart as ChartJS,
-  RadialLinearScale,
-  PointElement,
-  LineElement,
-  Filler,
-  Tooltip,
-  Legend
-} from 'chart.js';
+import { lazy, Suspense } from 'react';
 import { resumeData } from '../data/resumeData';
 
-ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend);
+const SkillsRadar = lazy(() => import('./SkillsRadar'));
 
 // ── Icon map for common skills ───────────────────────────────────────────────
 const ICON = {
@@ -72,52 +63,6 @@ function TickerRow({ skills, direction = 'left', speed = 30 }) {
 }
 
 export default function Skills() {
-  const radarData = {
-    labels: resumeData.skills.radar.labels,
-    datasets: [
-      {
-        label: 'Proficiency (%)',
-        data: resumeData.skills.radar.data,
-        backgroundColor: 'rgba(0, 212, 255, 0.15)',
-        borderColor: '#00D4FF',
-        borderWidth: 2,
-        pointBackgroundColor: '#00D4FF',
-        pointBorderColor: 'var(--bg-color)',
-        pointHoverBackgroundColor: '#39FF14',
-        pointHoverBorderColor: 'var(--bg-color)',
-        pointRadius: 4,
-      },
-    ],
-  };
-
-  const radarOptions = {
-    scales: {
-      r: {
-        angleLines: { color: 'rgba(30, 45, 69, 0.4)' },
-        grid:       { color: 'rgba(30, 45, 69, 0.4)' },
-        pointLabels: {
-          display: false
-        },
-        ticks: { display: false, maxTicksLimit: 5 },
-        suggestedMin: 50,
-        suggestedMax: 100,
-      },
-    },
-    plugins: {
-      legend: { display: false },
-      tooltip: {
-        backgroundColor: '#0D1421',
-        titleFont: { family: 'Outfit', size: 12, weight: 'bold' },
-        bodyFont: { family: 'JetBrains Mono', size: 12 },
-        borderColor: '#1E2D45',
-        borderWidth: 1,
-        displayColors: false,
-      },
-    },
-    responsive: true,
-    maintainAspectRatio: false,
-  };
-
   const categories = resumeData.skills.categories;
 
   return (
@@ -144,7 +89,9 @@ export default function Skills() {
               <span>PROFICIENCY RADAR</span>
             </div>
             <div className="w-full h-full pt-6 relative flex items-center justify-center z-0">
-              <Radar data={radarData} options={radarOptions} />
+              <Suspense fallback={null}>
+                <SkillsRadar />
+              </Suspense>
               
               {/* Sonar sweep overlay */}
               <div className="absolute inset-0 pointer-events-none flex items-center justify-center p-6 mt-6 z-10">
